@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham's Birthday Mission</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    max-width:420px;
+    padding:25px;
+    animation:fade 1.2s;
+}
+
+.name{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#008cff;
+    font-weight:600;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.confetti{
+    position:fixed;
+    width:8px;
+    height:14px;
+    top:-10px;
+    opacity:0.9;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="music.mp3" loop></audio>
+
+<div class="container" id="content"></div>
+
+<script>
+
+let page=0;
+
+function playMusic(){
+document.getElementById("bgm").play();
+}
+
+function moveNo(){
+const btn=document.getElementById("noBtn");
+const x=Math.random()*260-130;
+const y=Math.random()*220-110;
+btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function confettiRain(){
+const colors=["#ff4d6d","#ffd60a","#2ec4b6","#ffffff","#ff9f1c","#8338ec"];
+
+for(let i=0;i<120;i++){
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=colors[Math.floor(Math.random()*colors.length)];
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),5000);
+}
+}
+
+const pages=[
+
+`<div class="name">PLAYER DETECTED 🎮</div>
+<h2>Welcome, Shubham</h2>
+<p>You have entered <b>Birthday Mission Control</b></p>
+<p>Today you must complete a secret birthday mission.</p>
+<button onclick="playMusic();next()">Start Mission</button>`,
+
+`<h2>Level 1: Memory Test</h2>
+<p>Who steals snacks from the kitchen the most?</p>
+<button onclick="next()">Okay… maybe me 😅</button>
+<br><br>
+<button id="noBtn" onmouseover="moveNo()">Not me</button>`,
+
+`<h2>Correct ✔</h2>
+<p>Crime accepted.</p>
+<p>Penalty: You owe your brother one chocolate.</p>
+<button onclick="next()">Continue</button>`,
+
+`<h2>Level 2: Skill Check</h2>
+<p>Select your strongest ability:</p>
+<button onclick="next()">Gaming 🎮</button>
+<br><br>
+<button onclick="next()">Eating 🍕</button>
+<br><br>
+<button onclick="next()">Sleeping 🛌</button>`,
+
+`<h2>Analysis Complete</h2>
+<p>Title Unlocked:</p>
+<h3>Grand Master of Sleeping</h3>
+<button onclick="next()">Proceed to final level</button>`,
+
+`<h2>Final Question</h2>
+<p>Who annoys you the most?</p>
+<button onclick="next()">My brother</button>
+<br><br>
+<button id="noBtn" onmouseover="moveNo()">Homework</button>`,
+
+`<h2>😂 I knew it</h2>
+<p>But listen seriously for a second…</p>
+<button onclick="next()">Continue</button>`,
+
+`<h2>I joke and tease you a lot.</h2>
+<p>Sometimes I scold you too.</p>
+<p>But I always want you to grow stronger and happier.</p>
+<button onclick="next()">Continue</button>`,
+
+`<h2>No matter what happens</h2>
+<p>If you ever feel stuck, worried, or confused…</p>
+<p>I’ll always stand beside you.</p>
+<button onclick="next()">Continue</button>`,
+
+`<h2>MISSION COMPLETE 🎂</h2>
+<p>Happy Birthday, Shubham.</p>
+<p>I’m lucky you’re my younger brother.</p>
+<button onclick="yes()">Claim Birthday Reward 🎁</button>`
+];
+
+function next(){
+page++;
+document.getElementById("content").innerHTML=pages[page];
+}
+
+function yes(){
+confettiRain();
+
+document.getElementById("content").innerHTML=
+`<h2>Reward Unlocked 🎉</h2>
+<p>Unlimited support</p>
+<p>Free help anytime</p>
+<p>Lifetime protection</p>
+<p>and sometimes free food 😄</p>
+<p><b>Happy Birthday!</b></p>
+<p>— Your brother, Shrijan</p>`;
+}
+
+document.getElementById("content").innerHTML=pages[0];
+
+</script>
+
+</body>
+</html>
